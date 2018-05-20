@@ -11,7 +11,7 @@ This system would provide for a centralized scouting engine that would:
 
 Note: Team accounts are based on an account name, and not directly linked to team numbers, so team 12345 could have two team accounts, or a team account may not be created at all for a team.  This reduces the need to actually validate that a user taking team 12345 is actually from team 12345, and not from team 12346.  This also reduces the need to have to "unlock" a team account if all account holders graduate or leave the team.
 
-For some ideas of future development and where this could go, see [[Futures|Future]]
+For some ideas of future development and where this could go, see [[Potential Future Directions|Potential-Future-Directions]]
 
 ## The site would allow teams to:
 
