@@ -22,6 +22,7 @@ For some ideas of future development and where this could go, see [[Potential Fu
 * Scout teams based on initial info (you tube videos, in person visits, etc)
 * Create custom algorithms for team rankings (see below for more info) by creating a script that defined the calculation for each ranking.
 * Test their ranking calculation against prior years games. (as much as possible)
+* Define alliances of other trusted teams that can enter data to be shared.
 
 ### In Season:
 * Add ranking metrics based on watching teams via video or in-person.
@@ -40,8 +41,18 @@ For some ideas of future development and where this could go, see [[Potential Fu
 * determine the accuracy of their ranking algorithm and compare that accuracy to other teams. 
 
 ## Ranking Metrics:
+### Overall Metric Sharing Concept
+For open metrics, a metric can be entered by any team, and it's expected that many metrics will be entered by more than one team.  Therefore the method for determining which metric will be used in calculations would be the first one of the following:
 
-### Historical Metrics:
+1. a metric actually entered by the scouting team using it will always take precedence, even over "official" scores.
+2. The score entered by an allied/trusted team.
+3. An official score entered or retrieved from the FMS or official scoring authority. (perhaps there should be a flag that will allow this to always take precedence if a team wishes)
+4. An optional default score defined by the scouting team.
+5. The average score entered by any other teams.
+6. (for match metrics) The average score for this metric for this team in all other matches.
+7. (for team metrics) The average score for this metric for all other teams.
+
+### Open Historical Metrics:
 These are metrics that are based on the historical performance of a team, these should also be able to be reduced based on the age, so the win/loss record for last season counts more than the win/loss record for 2 seasons ago, etc.
 
 * Age of the team
@@ -49,8 +60,8 @@ These are metrics that are based on the historical performance of a team, these 
 * past team ranking (for x years)
 * past team awards (for x years)
 
-### Standard Metrics:
-These are normal metrics already captured by tba.  They would not need to be entered normally unless that match was not entering them.  Any standard metrics entered could be used, but would be overwritten by "official scores" if/when those are entered.
+### Open Standard Metrics:
+These are normal metrics already captured by tba.  They would not need to be entered normally unless that match was not entering them via API / FMS / Authorized data entry approaches.
 
 * Match Scores
 * ranking points
@@ -58,20 +69,20 @@ These are normal metrics already captured by tba.  They would not need to be ent
 * etc...
 
 ### Open Quantitative Match Metrics
-These are metrics that are not normally captured during a match, but are clearly understood by all and would be pre-defined at the beginning of the year.  These can be entered by anyone, and metrics are shared across the platform.  So, if one team enters a score for x, all teams can use that score.  These also are quantitative in nature.  If there are discrepancies, any metrics entered by that team would be used by that team, and if no metrics are entered by a team, then that team would use an average of all other metrics entered.
+These are metrics that are not normally captured during a match, but are clearly understood by all and would be pre-defined at the beginning of the year.  These also are quantitative in nature.
 
 * Team scoring
 * Breakdown on field (reliability)
 * Penalty Flags
 
 ### Open Quantitative Robot Flags
-These would be flags indicating the capabilities of a robot, do they climb, can they shoot, etc...  These could be entered again by anyone, and again, if a team enters data, they would always use that data, if not, they would use the average of other team's entries.
+These would be flags indicating the capabilities of a robot, do they climb, can they shoot, etc...  These could be entered again by anyone, and again, if a team enters data, they would always use that data, if not, they would use the average of other team's entries. (average in this case meaning the majority of true or false wins.)
 
 * Robot can shoot
 * Robot can climb
 
 ### Closed Metrics
-These are metrics that are specific to a team and are not shared with other teams.  These could be either qualitative OR quantitative, and per match, or once per season.  Some examples of these might be:
+These are metrics that are specific to a team and are not shared with other teams.  These could be either qualitative OR quantitative, and per match, or per season, or per team.  These may also be shared with trusted teams (or not, defined per metric) Some examples of these might be:
 
 * Helpfulness of team
 * Team fit with my team
@@ -80,14 +91,17 @@ These are metrics that are specific to a team and are not shared with other team
 * db value of teams cheering section
 * expected reliability of robot.
 
+### Closed Historical Metrics
+Closed metrics can be used in future years as historical metrics (with the same ability to be scaled based on year).
+
 ## Rankings
 
 ### General Concepts:
 
 * The system would be able to track multiple rankings (to be able to compare ranking approaches, but also to be able to have a different ranking for a second alliance member and third member if needed).
-* The system would allow a team to share their ranking approach if they wished and make it public.
-* The system would have at least one default public ranking approach that anyone could look at. (using OPR?)
-* With each metric, the team has the option of defining what to do if it is not defined; do not include it in ranking calculations, include it as 0, replace it with the average, replace it with "x", 
+* The system would allow a team to share their ranking approach if they wished and make them public.  (of course, if closed metrics were included, that would generate errors). 
+* The system would have at least one default public ranking approach that anyone could look at and use, using ONLY open metrics. (OPR?)
+* With each metric, the team has the option of defining a default metric if the metric was not captured. 
 * The ranking engine should allow doing test runs by creating a list of team scores and seeing how they rank, or comparing against prior performance.
 * The scripting language used must be able to handle normal statistical approaches for calculating rankings, while also being simple enough to handle simple approaches.
 * The ranking engine must be able to recover from (and report back to team on) invalid calculations or calculations that are taking too much time to process. 
