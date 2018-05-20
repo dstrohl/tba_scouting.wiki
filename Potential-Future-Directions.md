@@ -6,8 +6,8 @@ This would be based on providing the closest predictive match to real world resu
 ## Annotated videos and images:
 Add the ability to annotate a video or image as part of the scouting to show why a scout feels that this robot is good at a particular feet.
 
-## Provide deeper data sets:
-For future analytics than what exists today.
+## Allow a team to publish a custom statistic dashboard
+Beyond simply creating a ranking, teams could define their own statistical metrics to track and publish on a custom dashboard such as the insights tab on tba. (perhaps publishing it via myTBA).
 
 ## Let teams "Schedule" scouting
 To reduce overlap, allow teams to somehow schedule, or mark which games and teams they are tracking.  (this one has the risk of a team saying they will be monitoring a game/team, but then not, and losing that data.  I think there are ways of minimizing this risk, but it's still there).
