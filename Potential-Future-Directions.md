@@ -1,7 +1,7 @@
 Below are some thoughts on potential futures...
 
 ## Create Award for the best scouting algorithm:
-This would be based on the one that provides the closest match to real world results.  This would be an interesting reward as it would not be dependent on how well a team did, and could be awarded post season to a team that didn't even make the semi-finals.
+This would be based on providing the closest predictive match to real world results.  This would be an interesting reward as it would not be dependent on how well a team did, and could be awarded post season to a team that didn't even make the semi-finals.
 
 ## Annotated videos and images:
 Add the ability to annotate a video or image as part of the scouting to show why a scout feels that this robot is good at a particular feet.
