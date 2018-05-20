@@ -7,8 +7,9 @@ I know these are not fully fleshed out, at this point, the below are mainly to u
 ## Tables
 
 ### Team record
-* Team name
-* Team number
+* Account Name (unique)
+* Team name (not-unique)
+* Team number (not-unique)
 
 ### Scout record
 * Scout Name
