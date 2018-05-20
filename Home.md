@@ -6,7 +6,7 @@ This is a proposal for a scouting engine for thebluealliance.com.  Everything be
 This system would provide for a centralized scouting engine that would:
  
 * Reduce the time needed in many cases to scout at matches by combining common data from other teams.
-* Provide for a base platform that teams can learn and experiment with different scouting approaches, without having to write the back end for the data.
+* Provide for a base platform that teams can learn and experiment with different scouting approaches, without having to write the back end for the data or the front end for capturing the data.
 * Provide another method for teams to help each other by comparing scouting information, sharing scouting tasks (without necessarily having to use the same approaches), and sharing their approaches.
 
 Note: Team accounts are based on an account name, and not directly linked to team numbers, so team 12345 could have two team accounts, or a team account may not be created at all for a team.  This reduces the need to actually validate that a user taking team 12345 is actually from team 12345, and not from team 12346.  This also reduces the need to have to "unlock" a team account if all account holders graduate or leave the team.
